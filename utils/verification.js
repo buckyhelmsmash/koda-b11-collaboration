@@ -1,9 +1,12 @@
 const verifyUserInput = {
   menuItem: (input, menuLimit) => {
-    const inputCode = Number(input.trim());
-    if (input.trim() === "") {
+    if (typeof input !== "string" || input.trim() === "") {
       return false;
-    } else if (typeof inputCode !== "number" || inputCode.isNaN()) {
+    }
+
+    const inputCode = Number(input.trim());
+
+    if (Number.isNaN(inputCode)) {
       return false;
     } else if (inputCode <= 0 || inputCode > menuLimit) {
       return false;
@@ -12,10 +15,13 @@ const verifyUserInput = {
     }
   },
   quantiy: (input) => {
-    const inputCode = Number(input.trim());
-    if (input.trim() === "") {
+    if (typeof input !== "string" || input.trim() === "") {
       return false;
-    } else if (typeof inputCode !== "number" || inputCode.isNaN()) {
+    }
+
+    const inputCode = Number(input.trim());
+
+    if (Number.isNaN(inputCode)) {
       return false;
     } else if (inputCode <= 0) {
       return false;

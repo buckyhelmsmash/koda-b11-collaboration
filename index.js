@@ -1,10 +1,8 @@
 import readline from "node:readline/promises";
-import verifyUserInput from "./utils/verification.js";
-import exit from "./utils/exit.js";
+import exitMenu from "./utils/exit.js";
 import history from "./menu/history.js";
 import cart from "./menu/cart.js";
-import { menuCategories, cartItems } from "./data/items.js";
-import exitMenu from "./utils/exit.js";
+import { cartItems } from "./data/items.js";
 import { orderMenu } from "./menu/main.js";
 
 export const rl = readline.createInterface({
@@ -14,7 +12,7 @@ export const rl = readline.createInterface({
 
 async function prompt(question) {
   const res = await rl.question(question);
-  return parseInt(res.trim());
+  return res;
 }
 
 let start = true;
@@ -30,18 +28,18 @@ do {
   console.log(" │  4. Exit             │");
   console.log("  ====================== ");
 
-  let selection = await prompt("Choose option: ");
+  const selection = Number((await prompt("Choose option: ")).trim());
 
   switch (selection) {
     case 1:
       await orderMenu(prompt);
       break;
     case 2:
-      const result = await cart(cartItems, prompt, rl);
-      if (result === "exit") {
-        start = false;
-        exit(rl);
-      }
+      // const result = await cart(cartItems, prompt, rl);
+      // if (result === "exit") {
+      //   start = false;
+      //   exit(rl);
+      // }
       break;
     case 3:
       history();
