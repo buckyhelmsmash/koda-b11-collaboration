@@ -37,11 +37,7 @@ do {
       await orderMenu(prompt);
       break;
     case 2:
-      const result = await cart(cartItems, prompt, rl);
-      if (result === "exit") {
-        start = false;
-        exit(rl);
-      }
+      await cart(prompt);
       break;
     case 3:
       history();
