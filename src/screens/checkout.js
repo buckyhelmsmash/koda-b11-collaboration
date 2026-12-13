@@ -1,6 +1,6 @@
 import { confirm, input, number } from "@inquirer/prompts";
 import { state } from "../state/index.js";
-import { clearCart } from "../state/cart.js";
+import { clearCart, getCartTotals } from "../state/cart.js";
 import { addHistory } from "../state/history.js";
 import { formatRupiah } from "../utils/format.js";
 
@@ -39,13 +39,7 @@ export async function checkoutScreen(data) {
     console.log(`\n${data.message}`);
   }
 
-  const rateTax = 0.1;
-  const subTotalOrder = state.cart.reduce(
-    (total, item) => total + item.subtotal,
-    0,
-  );
-  const tax = Math.round(subTotalOrder * rateTax);
-  const grandTotal = subTotalOrder + tax;
+  const { subtotal: subTotalOrder, tax, grandTotal } = getCartTotals();
 
   printCheckout(subTotalOrder, tax, grandTotal);
 
