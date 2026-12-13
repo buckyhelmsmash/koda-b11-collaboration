@@ -1,7 +1,6 @@
 import { mainScreen } from "./src/screens/main.js";
 import { categoryScreen } from "./src/screens/category.js";
 import { itemScreen } from "./src/screens/item.js";
-import { quantityScreen } from "./src/screens/quantity.js";
 import { cartScreen } from "./src/screens/cart.js";
 import { checkoutScreen } from "./src/screens/checkout.js";
 import { receiptScreen } from "./src/screens/receipt.js";
@@ -12,7 +11,6 @@ const screens = {
   main: mainScreen,
   category: categoryScreen,
   item: itemScreen,
-  quantity: quantityScreen,
   cart: cartScreen,
   checkout: checkoutScreen,
   receipt: receiptScreen,

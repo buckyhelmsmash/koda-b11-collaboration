@@ -1,5 +1,6 @@
-import { select, Separator } from "@inquirer/prompts";
+import { select, number, Separator } from "@inquirer/prompts";
 import { state } from "../state/index.js";
+import { addItem } from "../state/cart.js";
 import { separateCamelCase, formatRupiah } from "../utils/format.js";
 
 export async function itemScreen(data) {
@@ -39,9 +40,18 @@ export async function itemScreen(data) {
     return { screen: "category", data: {}, message: "" };
   }
 
+  const item = items[itemIndex];
+  const quantity = await number({
+    message: `How many ${item.name} do you want to order : `,
+    min: 1,
+    step: 1,
+  });
+
+  addItem(item, quantity);
+
   return {
-    screen: "quantity",
-    data: { categoryIndex: data.categoryIndex, itemIndex },
-    message: "",
+    screen: "item",
+    data: { categoryIndex: data.categoryIndex },
+    message: `[+] ${quantity}x ${item.name} added to cart.`,
   };
 }
